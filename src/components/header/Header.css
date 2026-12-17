@@ -76,9 +76,42 @@ body.dark .header {
   transform: scale(1.1);
   border-color: var(--accent);
 }
-
+.burger-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1;
+}
 @media (max-width: 900px) {
+  .burger-btn {
+    display: block;
+  }
+  
   .nav-links {
-    display: none;
+    display: flex;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background-color: rgba(245, 239, 230, 0.95);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(-150%);
+    transition: transform 0.3s ease;
+    z-index: 90;
+  }
+    body.dark .nav-links {
+    background-color: rgba(26, 26, 26, 0.95);
+  }
+  .nav-links.open {
+    transform: translateY(0);
   }
 }

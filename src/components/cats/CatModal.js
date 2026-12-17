@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { images } from "../../data/images";
 import "./CatModal.css";
 
@@ -23,7 +23,6 @@ function CatModal({ cat, onClose }) {
                 </div>
 
                 <div className="modal-info">
-                    <h2>{cat.name}</h2>
                     <p className="modal-title">{cat.title}</p>
 
                     <div className="modal-grid">
@@ -42,7 +41,11 @@ function CatModal({ cat, onClose }) {
                     </div>
 
                     <div className="modal-desc">
-                        <h3>О коте</h3>
+                        <h3>
+                            {cat.price
+                                ? (cat.gender === "Девочка" ? "О кошке" : "О коте")
+                                : "О питомце"}
+                        </h3>
                         <p>{cat.description}</p>
                     </div>
 

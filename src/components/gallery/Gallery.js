@@ -3,7 +3,6 @@ import video1 from "../../assets/gallery-video.mp4";
 import video2 from "../../assets/gallery-video2.mp4";
 import video3 from "../../assets/gallery-video3.mp4";
 import video4 from  "../../assets/gallery-video4.mp4";
-
 import "./Gallery.css";
 
 function Gallery() {

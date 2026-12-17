@@ -1,13 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Header.css";
 
 function Header({ theme, toggleTheme }) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const toggleMenu = () => setIsOpen(!isOpen);
+    const closeMenu = () => setIsOpen(false);
+
     return (
         <header className="header">
             <div className="container header-inner">
 
                 {/* Логотип с SVG-лапкой */}
-                <a href="/" className="logo">
+                <a href="/" className="logo" onClick={(e) => {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="28"
@@ -26,17 +34,24 @@ function Header({ theme, toggleTheme }) {
                 </a>
 
                 {/* Меню навигации */}
-                <nav className="nav-links">
-                    <a href="#about">О питомнике</a>
-                    <a href="#cats">Наши кошки</a>
-                    <a href="#kittens">Котята</a>
-                    <a href="#contact">Контакты</a>
+                <nav className={`nav-links ${isOpen ? "open" : ""}`}>
+                    <a href="#about" onClick={closeMenu}>О питомнике</a>
+                    <a href="#cats" onClick={closeMenu}>Наши питомцы</a>
+                    <a href="#kittens" onClick={closeMenu}>Котята</a>
+                    <a href="#gallery" onClick={closeMenu}>Выпускники</a>
+                    <a href="#contact" onClick={closeMenu}>Контакты</a>
                 </nav>
 
                 {/* Кнопка смены темы */}
-                <button className="theme-toggle" onClick={toggleTheme} aria-label="Сменить тему">
-                    {theme === "dark" ? "☀️" : "🌙"}
-                </button>
+                <div className="header-actions">
+                    <button className="theme-toggle" onClick={toggleTheme} aria-label="Сменить тему">
+                        {theme === "dark" ? "☀️" : "🌙"}
+                    </button>
+
+                    <button className="burger-btn" onClick={toggleMenu} aria-label="Меню">
+                        {isOpen ? "✕" : "☰"}
+                    </button>
+                </div>
 
             </div>
         </header>

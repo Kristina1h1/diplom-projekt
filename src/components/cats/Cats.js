@@ -1,4 +1,3 @@
-import React from "react";
 import CatCard from "./CatCard";
 import "./Cats.css";
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { images } from "../../data/images";
 
 function CatCard({ cat, onOpen }) {

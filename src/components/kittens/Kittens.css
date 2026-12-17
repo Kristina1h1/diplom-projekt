@@ -77,6 +77,12 @@
 
 @media (max-width: 900px) {
   .kittens-grid { grid-template-columns: 1fr 1fr; }
+  .kitten-image {
+    height: 450px;
+  }
+  .kitten-image img {
+    object-position: center center;
+  }
 }
 @media (max-width: 600px) {
   .kittens-grid { grid-template-columns: 1fr; }
